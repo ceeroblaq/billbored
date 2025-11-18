@@ -1,4 +1,4 @@
-import { getSpotifyAccessToken, getTopTracks, type SpotifyTrack } from '@/lib/spotify';
+import { getTopTracks, type SpotifyTrack } from '@/lib/spotify';
 import ChartCard from '@/components/ChartCard';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -8,8 +8,7 @@ async function HotChart() {
   let tracks: SpotifyTrack[] = [];
   let hasError = false;
   try {
-    const accessToken = await getSpotifyAccessToken();
-    tracks = await getTopTracks(accessToken);
+    tracks = await getTopTracks();
   } catch (err) {
     hasError = true;
     console.error('❌ Failed to fetch HotChart data:', err);

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import CountryDropdown from './CountryDropdown';
 
 export default function Header() {
   const pathname = usePathname();
@@ -53,6 +54,7 @@ export default function Header() {
             >
               Genres
             </Link>
+            <CountryDropdown />
             <a
               href="https://open.spotify.com"
               target="_blank"

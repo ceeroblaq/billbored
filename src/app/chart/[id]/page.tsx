@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getChartCategoryById } from '@/lib/genres';
-import { getSpotifyAccessToken, getPlaylistByQuery, type SpotifyTrack } from '@/lib/spotify';
+import { getPlaylistByQuery, type SpotifyTrack } from '@/lib/spotify';
 import ChartCard from '@/components/ChartCard';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -18,8 +18,7 @@ async function CategoryChart({ searchQuery }: {
   let tracks: SpotifyTrack[] = [];
   let hasError = false;
   try {
-    const accessToken = await getSpotifyAccessToken();
-    tracks = await getPlaylistByQuery(searchQuery, accessToken);
+    tracks = await getPlaylistByQuery(searchQuery);
   } catch (err) {
     hasError = true;
     console.error('❌ Failed to fetch CategoryChart data:', err);

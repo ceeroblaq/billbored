@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getGenreById } from '@/lib/genres';
-import { getSpotifyAccessToken, getPlaylistByGenre, SpotifyTrack } from '@/lib/spotify';
+import { getPlaylistByGenre, SpotifyTrack } from '@/lib/spotify';
 import ChartCard from '@/components/ChartCard';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -17,8 +17,7 @@ async function GenreChart({ genreName }: { genreName: string }) {
   let error = null;
 
   try {
-    const accessToken = await getSpotifyAccessToken();
-    tracks = await getPlaylistByGenre(genreName, accessToken);
+    tracks = await getPlaylistByGenre(genreName);
   } catch (err) {
     error = err;
   }
